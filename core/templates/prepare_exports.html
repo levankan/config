@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% load form_filters %}
+
+
+{% block title %}დოკუმენტების მომზადება{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">📦 ექსპორტის დოკუმენტების მომზადება</h4>
+        </div>
+        <div class="card-body">
+            <form id="exportForm" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Sold To</label>
+                            {{ form.sold_to|add_class:"form-select" }}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Shipped To</label>
+                            {{ form.shipped_to|add_class:"form-select" }}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Incoterms</label>
+                            {{ form.incoterms|add_class:"form-select" }}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Project Name</label>
+                            {{ form.project_name|add_class:"form-select" }}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-4">
+                            <label class="form-label">📁 Upload Excel</label>
+                            {{ form.excel_file|add_class:"form-control" }}
+                        </div>
+                        <div class="mt-5 d-grid">
+                            <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#confirmModal">
+                                Register Export
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <input type="hidden" name="confirm" id="confirmInput" value="no">
+            </form>
+        </div>
+    </div>
+
+    <!-- ✅ Modal -->
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="confirmModalLabel">Confirm Export Registration</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Do you want to register export?
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">No</button>
+            <button type="button" class="btn btn-primary" id="confirmYesBtn">Yes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% if export_saved %}
+        <div class="alert alert-success mt-4">
+            ✅ Export <strong>{{ export_code }}</strong> registered successfully!
+        </div>
+        <a href="#" class="btn btn-outline-primary mt-2">📥 Download Documents</a>
+    {% endif %}
+</div>
+
+<!-- JavaScript for modal confirm -->
+<script>
+document.getElementById("confirmYesBtn").addEventListener("click", function () {
+    document.getElementById("confirmInput").value = "yes";
+    document.getElementById("exportForm").submit();
+});
+</script>
+{% endblock %}

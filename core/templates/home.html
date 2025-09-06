@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="text-end">
+        <a href="{% url 'logout' %}" class="btn btn-outline-danger">Logout</a>
+    </div>
+    <div class="text-center mt-5">
+        <h2>Welcome, {{ user.username }}</h2>
+        <a href="{% url 'exports' %}" class="btn btn-success mt-4 px-5 py-2">Exports</a>
+    </div>
+</div>
+{% endblock %}
